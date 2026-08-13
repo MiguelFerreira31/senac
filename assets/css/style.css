@@ -1,0 +1,616 @@
+/* #region Configurações  */
+
+/* Reset no css */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    list-style: none;
+
+}
+
+/* Configuração de largura */
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 60px;
+}
+
+/* Configuração para titulo */
+.titulo {
+    color: #78849e;
+    font-size: 36px;
+    text-align: center;
+}
+
+
+
+/* Extra estilização da seleção de texto  */
+
+::selection {
+    background: #F7BD23;
+    color: #ffffff;
+}
+
+/* EXTRAS Estilização da scrolbar do site  */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #2967f4;
+    border-radius: 10px;
+    border: 2px solid #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #14347e;
+}
+
+
+
+
+
+/* #endregion  */
+
+
+/* 
+header{
+
+}
+
+header img{
+
+}
+
+header a{
+
+}
+
+header a button{
+
+} */
+
+
+/* #region Cabeçalho do site  */
+
+header.container {
+    height: 100px;
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    img {
+        width: 100px;
+    }
+
+    a {
+        height: 50%;
+        width: 10%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+
+        button {
+            width: 100%;
+            height: 100%;
+            background-color: #2967f4;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-weight: bold;
+
+            /* Cofigo de centralização e espaçamento horizontal  */
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+
+            /* Extra transição suave  */
+            transition: .5s;
+
+
+        }
+
+        /* Extras Estilização qiando passo o mouse  */
+        button:hover {
+            cursor: pointer;
+            background-color: #1f4fbe;
+        }
+
+
+
+
+    }
+
+    nav {
+        width: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+
+
+        a {
+            text-decoration: none;
+            color: #1f4fbe;
+
+            /* Extra transição suave  */
+            transition: .5s;
+
+        }
+
+        a:hover {
+            cursor: pointer;
+            color: #14347e;
+            /* Extra utilizamos o transform para realizar alguma ação no elemento  */
+            transform: translateY(-3px);
+
+
+        }
+
+
+    }
+
+
+
+
+
+}
+
+
+/* #endregion  */
+
+
+main {
+
+    #home {
+        width: 100%;
+        height: 600px;
+
+        /* Aqui vamos definir e estilizar o ´plano de fundo da section  */
+        background-image: url('../img/video-desktop-header.gif');
+        background-size: 100% 100%;
+        background-position: center;
+
+        /* Abaixo vamos utilizar o flexbox para centralizar o conteudo  */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            input {
+                width: 100%;
+                height: 70px;
+                background: transparent;
+                border: 2px solid white;
+                /* EXTRAS: Quer efeito de vidro? Utilize o blur  */
+                backdrop-filter: blur(15px);
+            }
+
+            /* EXTRAS: Quando precisamos estilizar a cor do placeholder chamamos através desses dois pontos  */
+            ::placeholder {
+                color: white;
+                font-size: 20px;
+                text-align: center;
+            }
+
+
+
+
+        }
+
+
+    }
+
+    #sobre {
+        width: 100%;
+        height: 600px;
+        padding: 60px 30px;
+
+        .container {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+
+            .textoSobre {
+                width: 40%;
+                height: 100%;
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-evenly;
+                flex-direction: column;
+
+                h3 {
+                    font-size: 30px;
+                    color: #1f4fbe;
+                }
+
+                a {
+                    width: 30%;
+                    height: 15%;
+
+
+
+                    button {
+                        width: 100%;
+                        height: 100%;
+                        background-color: #1f4fbe;
+                        border: none;
+                        border-radius: 7px;
+                        color: white;
+                        font-weight: bold;
+                        transition: .5s;
+                    }
+
+                    button:hover {
+                        cursor: pointer;
+                        background-color: #14347e;
+
+                    }
+
+
+                }
+
+
+
+            }
+
+
+            figure {
+                width: 50%;
+                height: 100%;
+                text-align: center;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 7px;
+
+                }
+
+            }
+
+
+        }
+
+    }
+
+}
+
+
+/* #region Responsivo - Seção Sobre */
+
+/* Telas até 1024px (tablets) */
+@media (max-width: 1024px) {
+
+    main #sobre {
+        height: auto;
+        padding: 50px 30px;
+
+        .container {
+            flex-wrap: wrap;
+            row-gap: 30px;
+        }
+
+        .textoSobre {
+            width: 45%;
+        }
+
+        figure {
+            width: 45%;
+            height: 350px;
+        }
+    }
+
+}
+
+/* Telas até 768px (tablets menores / celulares grandes) */
+@media (max-width: 768px) {
+
+    main #sobre {
+
+        .container {
+            flex-direction: column;
+        }
+
+        .textoSobre {
+            width: 100%;
+            align-items: center;
+            text-align: center;
+
+            a {
+                width: 50%;
+                height: 45px;
+            }
+        }
+
+        figure {
+            width: 100%;
+            height: 300px;
+        }
+    }
+
+}
+
+/* Telas até 480px (celulares) */
+@media (max-width: 480px) {
+
+    main #sobre {
+        padding: 40px 20px;
+
+        .textoSobre {
+
+            h3 {
+                font-size: 24px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+
+            a {
+                width: 100%;
+            }
+        }
+
+        figure {
+            height: 220px;
+        }
+    }
+
+}
+
+/* #endregion  */
+
+
+main {
+
+    #blog {
+        width: 100%;
+        height: 800px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        flex-direction: column;
+
+        .container {
+            max-width: 1200px;
+            height: 60%;
+            background-image: url('../img/Senac-minha-historia.webp');
+            background-size: 100% 100%;
+            background-position: center;
+            border-radius: 12px;
+            transition: .5s;
+
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: flex-start;
+            color: white;
+
+            h3 {
+                font-size: 43px;
+            }
+
+            a {
+                width: 17%;
+                height: 15%;
+                margin-top: 30px;
+                /* Metodo para centralizar  */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                /* Retire aquele underline da ancora  */
+                text-decoration: none;
+
+
+                button {
+                    width: 100%;
+                    height: 100%;
+                    background-color: white;
+                    color: #1f4fbe;
+                    border: none;
+                    border-radius: 7px;
+                    transition: .5s;
+
+                }
+
+                /* EXTRAS: Animação com hover quando eu passar o mouse  */
+                button:hover {
+                    background-color: #1f4fbe;
+                    transform: translateY(-7px);
+                    color: white;
+
+                }
+
+            }
+
+
+
+        }
+
+        /* EXTRAS: Mudança do background  */
+
+        .container:hover {
+            background-size: 110% 110%;
+        }
+
+
+
+    }
+
+    #explore {
+        width: 100%;
+        height: 900px;
+
+
+        .container {
+            height: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+
+            .cardExplore {
+                background-color: #14347e;
+                width: 350px;
+                height: 600px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                border-radius: 7px;
+                color: white;
+
+                /* Configuração para a imagem de fundo  */
+                background-position: center;
+                background-size: cover;
+
+
+                img {
+                    width: 70px;
+                    border-radius: 50%;
+                    transition: .5s;
+
+                }
+
+                img:hover {
+                    transform: scale(1.1);
+                }
+
+                h3,
+                p {
+                    margin: 20px 0;
+                    text-align: center;
+                }
+
+
+                a {
+                    width: 60%;
+                    height: 10%;
+
+                    button {
+                        width: 100%;
+                        height: 100%;
+                        background-color: white;
+                        color: #1f4fbe;
+                        border: none;
+                        border-radius: 7px;
+                        transition: .5s;
+
+                    }
+
+                    button:hover {
+                        background-color: #1f4fbe;
+                        color: white;
+                        transform: translateY(-7px);
+                    }
+
+
+                }
+
+
+            }
+
+            .forum {
+                background-image: url('../img/ExploreSenacForumInternacional.png');
+            }
+
+            .pesquisa {
+                background-image: url('../img/PanoramaEPTExplore.png');
+            }
+
+            .campanha {
+                background-image: url('../img/ExploreSenacQuerFazer.png');
+            }
+
+
+
+        }
+
+
+
+    }
+
+    #depoimento {
+        width: 100%;
+        height: 700px;
+
+        .container {
+            height: 100%;
+
+            swiper-container {
+                width: 100%;
+                height: 100%;
+
+                .card {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-evenly;
+                    flex-direction: column;
+                    border: 1px solid #1f4fbe;
+
+
+                    img {
+
+                        width: 100px;
+                        border-radius: 50%;
+
+                    }
+
+
+                    .estrelas {
+                        width: 60%;
+                        height: 15%;
+                        display: flex;
+                        justify-content: space-evenly;
+                        align-items: center;
+
+
+
+                    }
+
+                    p {
+                        padding: 0 15px;
+                    }
+
+                }
+
+
+
+
+
+
+
+            }
+
+
+
+
+        }
+
+
+
+    }
+
+
+
+
+
+
+}
