@@ -144,14 +144,17 @@
             initialized = true;
 
             // Rede de segurança nº 2: se por qualquer motivo um elemento
-            // ficar preso em opacity:0 (ex.: caso de borda do ScrollTrigger
-            // com elemento já visível no load), força a exibição depois de
-            // um tempo razoável — nunca deve haver conteúdo invisível.
+            // ficar preso em opacity:0 (ex.: aba em segundo plano, onde o
+            // Chrome congela o ticker do GSAP porque ele usa
+            // requestAnimationFrame — setTimeout continua rodando mesmo
+            // assim), força a exibição depois de um tempo razoável. Usa
+            // gsap.set (aplica na hora, não depende do ticker/rAF) em vez
+            // de uma animação — nunca deve haver conteúdo invisível.
             setTimeout(function () {
                 document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right, .reveal-scale, .reveal-item")
                     .forEach(function (el) {
                         if (parseFloat(getComputedStyle(el).opacity) < 1) {
-                            gsap.to(el, { opacity: 1, x: 0, y: 0, scale: 1, duration: .5 });
+                            gsap.set(el, { opacity: 1, x: 0, y: 0, scale: 1 });
                         }
                     });
             }, 1600);
