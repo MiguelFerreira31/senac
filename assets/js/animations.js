@@ -6,6 +6,13 @@
     CSS antes do GSAP assumir. Se o GSAP falhar ao carregar, travar, ou o
     usuário pedir "prefers-reduced-motion", a classe é removida e todo o
     conteúdo volta a aparecer normalmente, sem depender do JS.
+
+    IMPORTANTE: elementos que já nascem visíveis na tela (perto do topo da
+    página) são animados na hora, sem depender do ScrollTrigger detectar
+    "já entrou" — esse caso de borda é frágil (o gatilho pode nunca disparar
+    se o elemento já estiver dentro da janela no momento em que o
+    ScrollTrigger é criado). Só o que realmente está abaixo da dobra usa
+    ScrollTrigger.
 */
 (function () {
     "use strict";
@@ -15,10 +22,15 @@
 
     function mostrarTudo() {
         root.classList.remove("js-anim");
+        // Limpa qualquer inline style que o GSAP tenha deixado para trás
+        // (rede de segurança extra, caso alguma animação trave escondida).
+        if (window.gsap) {
+            gsap.set(".reveal-up, .reveal-left, .reveal-right, .reveal-scale, .reveal-item", { clearProps: "all" });
+        }
     }
 
-    // Rede de segurança: se por algum motivo a animação nunca inicializar,
-    // o conteúdo não pode ficar escondido para sempre.
+    // Rede de segurança nº 1: se a animação nunca inicializar, nada fica
+    // escondido para sempre.
     window.addEventListener("load", function () {
         setTimeout(function () {
             if (!initialized) mostrarTudo();
@@ -33,58 +45,57 @@
         return;
     }
 
-    document.addEventListener("DOMContentLoaded", function () {
+    // Espera a página carregar por completo (imagens inclusas) antes de
+    // medir posições - evita que o ScrollTrigger calcule tudo com o layout
+    // ainda "curto" (imagem grande da fachada ainda sem altura reservada).
+    window.addEventListener("load", function () {
         try {
             gsap.registerPlugin(ScrollTrigger);
 
-            var padrao = { ease: "power3.out", duration: 1 };
+            // Anima um elemento: se ele já está visível na tela, anima na
+            // hora; se está abaixo da dobra, só quando o scroll alcançá-lo.
+            function revelar(el, propsDe) {
+                var rect = el.getBoundingClientRect();
+                var jaVisivel = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+                var vars = Object.assign({ ease: "power3.out", duration: 1, opacity: 0 }, propsDe);
+
+                if (!jaVisivel) {
+                    vars.scrollTrigger = { trigger: el, start: "top 90%", once: true };
+                }
+
+                gsap.from(el, vars);
+            }
 
             gsap.utils.toArray(".reveal-up").forEach(function (el) {
-                gsap.from(el, Object.assign({}, padrao, {
-                    y: 50,
-                    opacity: 0,
-                    scrollTrigger: { trigger: el, start: "top 85%" }
-                }));
+                revelar(el, { y: 50 });
             });
 
             gsap.utils.toArray(".reveal-left").forEach(function (el) {
-                gsap.from(el, Object.assign({}, padrao, {
-                    x: -70,
-                    opacity: 0,
-                    scrollTrigger: { trigger: el, start: "top 85%" }
-                }));
+                revelar(el, { x: -70 });
             });
 
             gsap.utils.toArray(".reveal-right").forEach(function (el) {
-                gsap.from(el, Object.assign({}, padrao, {
-                    x: 70,
-                    opacity: 0,
-                    scrollTrigger: { trigger: el, start: "top 85%" }
-                }));
+                revelar(el, { x: 70 });
             });
 
             gsap.utils.toArray(".reveal-scale").forEach(function (el) {
-                gsap.from(el, {
-                    scale: .92,
-                    opacity: 0,
-                    duration: .9,
-                    ease: "power2.out",
-                    scrollTrigger: { trigger: el, start: "top 88%" }
-                });
+                revelar(el, { scale: .92, duration: .9, ease: "power2.out" });
             });
 
             // Grupos com entrada escalonada (cards, colunas do rodapé etc.)
             gsap.utils.toArray("[data-stagger]").forEach(function (grupo) {
                 var itens = grupo.querySelectorAll(".reveal-item");
                 if (!itens.length) return;
-                gsap.from(itens, {
-                    y: 40,
-                    opacity: 0,
-                    duration: .8,
-                    ease: "power3.out",
-                    stagger: .15,
-                    scrollTrigger: { trigger: grupo, start: "top 82%" }
-                });
+
+                var rect = grupo.getBoundingClientRect();
+                var jaVisivel = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+                var vars = { y: 40, opacity: 0, duration: .8, ease: "power3.out", stagger: .15 };
+
+                if (!jaVisivel) {
+                    vars.scrollTrigger = { trigger: grupo, start: "top 90%", once: true };
+                }
+
+                gsap.from(itens, vars);
             });
 
             // Header: encolhe e ganha sombra ao rolar a página
@@ -112,7 +123,19 @@
             }
 
             initialized = true;
-            ScrollTrigger.refresh();
+
+            // Rede de segurança nº 2: se por qualquer motivo um elemento
+            // ficar preso em opacity:0 (ex.: caso de borda do ScrollTrigger
+            // com elemento já visível no load), força a exibição depois de
+            // um tempo razoável — nunca deve haver conteúdo invisível.
+            setTimeout(function () {
+                document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right, .reveal-scale, .reveal-item")
+                    .forEach(function (el) {
+                        if (parseFloat(getComputedStyle(el).opacity) < 1) {
+                            gsap.to(el, { opacity: 1, x: 0, y: 0, scale: 1, duration: .5 });
+                        }
+                    });
+            }, 1600);
         } catch (erro) {
             console.error("Animação indisponível, exibindo conteúdo estático:", erro);
             mostrarTudo();
