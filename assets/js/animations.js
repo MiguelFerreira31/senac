@@ -7,18 +7,40 @@
     usuário pedir "prefers-reduced-motion", a classe é removida e todo o
     conteúdo volta a aparecer normalmente, sem depender do JS.
 
-    IMPORTANTE: elementos que já nascem visíveis na tela (perto do topo da
-    página) são animados na hora, sem depender do ScrollTrigger detectar
-    "já entrou" — esse caso de borda é frágil (o gatilho pode nunca disparar
-    se o elemento já estiver dentro da janela no momento em que o
-    ScrollTrigger é criado). Só o que realmente está abaixo da dobra usa
-    ScrollTrigger.
+    IMPORTANTE (2 armadilhas já corrigidas aqui, deixadas documentadas para
+    não reintroduzir o bug):
+
+    1) Elementos que já nascem visíveis na tela (perto do topo da página)
+       são animados na hora, sem depender do ScrollTrigger detectar "já
+       entrou" — esse caso de borda é frágil (o gatilho pode nunca cruzar a
+       borda de entrada se o elemento já estiver dentro da janela no
+       momento em que o ScrollTrigger é criado). Só o que está abaixo da
+       dobra usa ScrollTrigger.
+
+    2) Nunca registrar a lógica principal só em `window.addEventListener
+       ("load", fn)`: como este script é carregado no fim do <body>, o
+       evento "load" pode já ter disparado antes desse listener ser
+       registrado (ex.: imagens vindas do cache do navegador terminam
+       antes do proprio arquivo animations.js ser baixado) — e um listener
+       para um evento que já ocorreu nunca dispara. Por isso, sempre
+       checamos `document.readyState` primeiro e só usamos o listener como
+       plano B.
 */
 (function () {
     "use strict";
 
     var root = document.documentElement;
     var initialized = false;
+
+    // Roda `fn` assim que o carregamento (imagens inclusas) estiver
+    // completo — na hora, se já estiver completo; via evento, senão.
+    function quandoCarregado(fn) {
+        if (document.readyState === "complete") {
+            fn();
+        } else {
+            window.addEventListener("load", fn);
+        }
+    }
 
     function mostrarTudo() {
         root.classList.remove("js-anim");
@@ -31,7 +53,7 @@
 
     // Rede de segurança nº 1: se a animação nunca inicializar, nada fica
     // escondido para sempre.
-    window.addEventListener("load", function () {
+    quandoCarregado(function () {
         setTimeout(function () {
             if (!initialized) mostrarTudo();
         }, 4000);
@@ -45,10 +67,7 @@
         return;
     }
 
-    // Espera a página carregar por completo (imagens inclusas) antes de
-    // medir posições - evita que o ScrollTrigger calcule tudo com o layout
-    // ainda "curto" (imagem grande da fachada ainda sem altura reservada).
-    window.addEventListener("load", function () {
+    quandoCarregado(function () {
         try {
             gsap.registerPlugin(ScrollTrigger);
 
@@ -153,7 +172,7 @@
 (function () {
     "use strict";
 
-    document.addEventListener("DOMContentLoaded", function () {
+    function iniciarSwiper() {
         var swiperEl = document.querySelector(".mySwiper");
         if (!swiperEl) return;
 
@@ -170,5 +189,11 @@
         if (typeof swiperEl.initialize === "function") {
             swiperEl.initialize();
         }
-    });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", iniciarSwiper);
+    } else {
+        iniciarSwiper();
+    }
 })();
