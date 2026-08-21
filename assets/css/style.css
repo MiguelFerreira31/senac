@@ -1,36 +1,124 @@
 /* #region Configurações  */
 
+/* Identidade visual Senac (tokens de cor, tipografia, espaçamento) */
+:root {
+    --cor-primaria: #2967f4;
+    --cor-primaria-hover: #1f4fbe;
+    --cor-primaria-escura: #14347e;
+    --cor-texto-muted: #78849e;
+    --cor-destaque: #F7BD23;
+    --cor-texto: #1c2333;
+    --fonte-titulo: "Poppins", "Segoe UI", sans-serif;
+    --fonte-texto: "Open Sans", "Segoe UI", sans-serif;
+    --sombra-marca: 0 20px 40px rgba(20, 52, 126, .12);
+    --transicao: .35s cubic-bezier(.4, 0, .2, 1);
+
+    /* Bootstrap adota a marca nos componentes nativos (navbar-toggler, focus ring etc) */
+    --bs-primary: var(--cor-primaria);
+    --bs-body-font-family: var(--fonte-texto);
+    --bs-body-color: var(--cor-texto);
+    --bs-link-color: var(--cor-primaria);
+    --bs-link-hover-color: var(--cor-primaria-hover);
+    --bs-focus-ring-color: rgba(41, 103, 244, .25);
+}
+
 /* Reset no css */
 * {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
     list-style: none;
-
 }
 
-/* Configuração de largura */
+html {
+    scroll-behavior: smooth;
+}
 
-.container {
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 80px 60px;
+body {
+    font-family: var(--fonte-texto);
+    color: var(--cor-texto);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fonte-titulo);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Foco visível para navegação por teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
 }
 
 /* Configuração para titulo */
 .titulo {
-    color: #78849e;
+    color: var(--cor-texto-muted);
     font-size: 36px;
     text-align: center;
+    font-weight: 600;
 }
 
+/* Ritmo vertical das seções (o Bootstrap cuida da grade/colunas; isso cuida só do respiro) */
+.py-secao {
+    padding-top: 90px;
+    padding-bottom: 100px;
+}
 
+/* Botões da marca (o Bootstrap fornece a grade responsiva; os botões seguem a identidade própria) */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: var(--fonte-texto);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--transicao), box-shadow var(--transicao), background-color var(--transicao), color var(--transicao);
+}
+
+.botao:active {
+    transform: scale(.97);
+}
+
+.botao--primario {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+}
+
+.botao--primario:hover {
+    background-color: var(--cor-primaria-hover);
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 26px rgba(41, 103, 244, .3);
+}
+
+.botao--claro {
+    background-color: #ffffff;
+    color: var(--cor-primaria-hover);
+}
+
+.botao--claro:hover {
+    background-color: var(--cor-primaria-hover);
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 26px rgba(0, 0, 0, .2);
+}
 
 /* Extra estilização da seleção de texto  */
 
 ::selection {
-    background: #F7BD23;
+    background: var(--cor-destaque);
     color: #ffffff;
 }
 
@@ -47,570 +135,759 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: #2967f4;
+    background-color: var(--cor-primaria);
     border-radius: 10px;
     border: 2px solid #f1f1f1;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-color: #14347e;
+    background-color: var(--cor-primaria-escura);
 }
-
-
-
-
 
 /* #endregion  */
 
 
-/* 
-header{
+/* #region Animações (GSAP) - estado inicial só existe com JS ativo  */
 
+html.js-anim .reveal-up,
+html.js-anim .reveal-left,
+html.js-anim .reveal-right,
+html.js-anim .reveal-scale,
+html.js-anim .reveal-item {
+    opacity: 0;
 }
 
-header img{
-
-}
-
-header a{
-
-}
-
-header a button{
-
-} */
+/* #endregion  */
 
 
 /* #region Cabeçalho do site  */
 
-header.container {
-    height: 100px;
-    padding: 0 60px;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
+.siteHeader {
+    background-color: #ffffff;
+    box-shadow: 0 1px 0 rgba(20, 52, 126, .08);
+    transition: box-shadow var(--transicao), padding var(--transicao);
 
-    img {
+    .navbar {
+        padding: 22px 0;
+        transition: padding var(--transicao);
+    }
+
+    .navbar-brand img {
         width: 100px;
+        transition: width var(--transicao);
     }
 
-    a {
-        height: 50%;
-        width: 10%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
+    .nav-link {
+        color: var(--cor-primaria-hover);
+        font-weight: 600;
+        text-transform: capitalize;
+        position: relative;
+        margin: 0 14px;
+        transition: color var(--transicao);
 
-        button {
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0%;
+            height: 2px;
+            background-color: var(--cor-destaque);
+            transition: width var(--transicao);
+        }
+
+        &:hover,
+        &.active {
+            color: var(--cor-primaria-escura);
+        }
+
+        &:hover::after,
+        &.active::after {
             width: 100%;
-            height: 100%;
-            background-color: #2967f4;
-            border: none;
-            border-radius: 7px;
-            color: white;
-            font-weight: bold;
-
-            /* Cofigo de centralização e espaçamento horizontal  */
-            display: flex;
-            align-items: center;
-            justify-content: space-evenly;
-
-            /* Extra transição suave  */
-            transition: .5s;
-
-
         }
-
-        /* Extras Estilização qiando passo o mouse  */
-        button:hover {
-            cursor: pointer;
-            background-color: #1f4fbe;
-        }
-
-
-
-
     }
 
-    nav {
-        width: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: space-evenly;
-
-
-        a {
-            text-decoration: none;
-            color: #1f4fbe;
-
-            /* Extra transição suave  */
-            transition: .5s;
-
-        }
-
-        a:hover {
-            cursor: pointer;
-            color: #14347e;
-            /* Extra utilizamos o transform para realizar alguma ação no elemento  */
-            transform: translateY(-3px);
-
-
-        }
-
-
+    .navbar-toggler {
+        border-color: rgba(41, 103, 244, .3);
     }
 
-
-
-
-
+    .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(41, 103, 244, .2);
+    }
 }
 
+/* Encolhe e ganha profundidade ao rolar (classe alternada via GSAP ScrollTrigger) */
+.siteHeader.siteHeader--scrolled {
+    box-shadow: 0 10px 30px rgba(20, 52, 126, .12);
+
+    .navbar {
+        padding: 12px 0;
+    }
+
+    .navbar-brand img {
+        width: 82px;
+    }
+}
 
 /* #endregion  */
 
 
-main {
+/* #region Hero / Home  */
 
-    #home {
+main #home {
+    width: 100%;
+    min-height: 560px;
+    background-image: url('../img/video-desktop-header.gif');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(20, 52, 126, .35), rgba(20, 52, 126, .1) 45%, rgba(20, 52, 126, .45));
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .heroBusca {
+        position: relative;
+    }
+
+    .heroBusca input {
         width: 100%;
-        height: 600px;
+        height: 70px;
+        background: rgba(255, 255, 255, .08);
+        border: 2px solid rgba(255, 255, 255, .8);
+        border-radius: 10px;
+        padding: 0 60px 0 24px;
+        color: #ffffff;
+        font-size: 17px;
+        backdrop-filter: blur(15px);
+        transition: border-color var(--transicao), background-color var(--transicao);
+    }
 
-        /* Aqui vamos definir e estilizar o ´plano de fundo da section  */
-        background-image: url('../img/video-desktop-header.gif');
-        background-size: 100% 100%;
+    .heroBusca input:focus {
+        outline: none;
+        border-color: var(--cor-destaque);
+        background: rgba(255, 255, 255, .16);
+    }
+
+    .heroBusca i {
+        position: absolute;
+        right: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #ffffff;
+        font-size: 22px;
+        pointer-events: none;
+    }
+
+    ::placeholder {
+        color: rgba(255, 255, 255, .85);
+        font-size: 17px;
+    }
+}
+
+/* #endregion  */
+
+
+/* #region Sobre  */
+
+main #sobre {
+    width: 100%;
+
+    .textoSobre h3 {
+        font-size: 32px;
+        color: var(--cor-primaria-hover);
+        margin-bottom: 20px;
+    }
+
+    .textoSobre p {
+        color: var(--cor-texto-muted);
+        line-height: 1.75;
+        margin-bottom: 28px;
+        max-width: 60ch;
+    }
+
+    figure {
+        text-align: center;
+        margin: 0;
+        position: relative;
+    }
+
+    figure img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: var(--sombra-marca);
+        transition: transform var(--transicao);
+    }
+
+    figure:hover img {
+        transform: scale(1.02);
+    }
+
+    figcaption {
+        margin-top: 12px;
+        font-size: 14px;
+        color: var(--cor-texto-muted);
+    }
+}
+
+/* #endregion  */
+
+
+/* #region Blog  */
+
+main #blog {
+    width: 100%;
+
+    .cardBlog {
+        min-height: 420px;
+        background-image: linear-gradient(180deg, rgba(20, 52, 126, .15), rgba(20, 52, 126, .85)), url('../img/Senac-minha-historia.webp');
+        background-size: cover;
         background-position: center;
-
-        /* Abaixo vamos utilizar o flexbox para centralizar o conteudo  */
+        border-radius: 16px;
+        transition: background-size var(--transicao);
         display: flex;
-        align-items: center;
-        justify-content: center;
-
-        .container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            input {
-                width: 100%;
-                height: 70px;
-                background: transparent;
-                border: 2px solid white;
-                /* EXTRAS: Quer efeito de vidro? Utilize o blur  */
-                backdrop-filter: blur(15px);
-            }
-
-            /* EXTRAS: Quando precisamos estilizar a cor do placeholder chamamos através desses dois pontos  */
-            ::placeholder {
-                color: white;
-                font-size: 20px;
-                text-align: center;
-            }
-
-
-
-
-        }
-
-
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        color: white;
+        padding: 50px;
     }
 
-    #sobre {
-        width: 100%;
-        height: 600px;
-        padding: 60px 30px;
-
-        .container {
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-evenly;
-
-            .textoSobre {
-                width: 40%;
-                height: 100%;
-                display: flex;
-                align-items: flex-start;
-                justify-content: space-evenly;
-                flex-direction: column;
-
-                h3 {
-                    font-size: 30px;
-                    color: #1f4fbe;
-                }
-
-                a {
-                    width: 30%;
-                    height: 15%;
-
-
-
-                    button {
-                        width: 100%;
-                        height: 100%;
-                        background-color: #1f4fbe;
-                        border: none;
-                        border-radius: 7px;
-                        color: white;
-                        font-weight: bold;
-                        transition: .5s;
-                    }
-
-                    button:hover {
-                        cursor: pointer;
-                        background-color: #14347e;
-
-                    }
-
-
-                }
-
-
-
-            }
-
-
-            figure {
-                width: 50%;
-                height: 100%;
-                text-align: center;
-
-                img {
-                    width: 100%;
-                    height: 100%;
-                    border-radius: 7px;
-
-                }
-
-            }
-
-
-        }
-
+    .cardBlog:hover {
+        background-size: 112% 112%;
     }
 
-}
-
-
-/* #region Responsivo - Seção Sobre */
-
-/* Telas até 1024px (tablets) */
-@media (max-width: 1024px) {
-
-    main #sobre {
-        height: auto;
-        padding: 50px 30px;
-
-        .container {
-            flex-wrap: wrap;
-            row-gap: 30px;
-        }
-
-        .textoSobre {
-            width: 45%;
-        }
-
-        figure {
-            width: 45%;
-            height: 350px;
-        }
+    .cardBlog h3 {
+        font-size: 38px;
+        margin-bottom: 12px;
     }
 
-}
-
-/* Telas até 768px (tablets menores / celulares grandes) */
-@media (max-width: 768px) {
-
-    main #sobre {
-
-        .container {
-            flex-direction: column;
-        }
-
-        .textoSobre {
-            width: 100%;
-            align-items: center;
-            text-align: center;
-
-            a {
-                width: 50%;
-                height: 45px;
-            }
-        }
-
-        figure {
-            width: 100%;
-            height: 300px;
-        }
+    .cardBlog p {
+        max-width: 45ch;
+        margin-bottom: 26px;
+        color: #dce4ff;
     }
-
-}
-
-/* Telas até 480px (celulares) */
-@media (max-width: 480px) {
-
-    main #sobre {
-        padding: 40px 20px;
-
-        .textoSobre {
-
-            h3 {
-                font-size: 24px;
-            }
-
-            p {
-                font-size: 14px;
-            }
-
-            a {
-                width: 100%;
-            }
-        }
-
-        figure {
-            height: 220px;
-        }
-    }
-
 }
 
 /* #endregion  */
 
 
-main {
+/* #region Explore  */
 
-    #blog {
+main #explore {
+    width: 100%;
+
+    .cardExplore {
+        background-color: var(--cor-primaria-escura);
+        height: 100%;
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        color: white;
+        text-align: center;
+        padding: 40px 30px;
+        background-position: center;
+        background-size: cover;
+        transition: transform var(--transicao), box-shadow var(--transicao);
+    }
+
+    .cardExplore:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 40px rgba(20, 52, 126, .35);
+    }
+
+    .cardExplore img {
+        width: 70px;
+        border-radius: 50%;
+        transition: transform var(--transicao);
+    }
+
+    .cardExplore:hover img {
+        transform: scale(1.1);
+    }
+
+    .cardExplore h3,
+    .cardExplore p {
+        margin: 18px 0;
+    }
+
+    .forum {
+        background-image: linear-gradient(180deg, rgba(20, 52, 126, .55), rgba(20, 52, 126, .85)), url('../img/ExploreSenacForumInternacional.png');
+    }
+
+    .pesquisa {
+        background-image: linear-gradient(180deg, rgba(20, 52, 126, .55), rgba(20, 52, 126, .85)), url('../img/PanoramaEPTExplore.png');
+    }
+
+    .campanha {
+        background-image: linear-gradient(180deg, rgba(20, 52, 126, .55), rgba(20, 52, 126, .85)), url('../img/ExploreSenacQuerFazer.png');
+    }
+}
+
+/* #endregion  */
+
+
+/* #region Depoimentos  */
+
+main #depoimento {
+    width: 100%;
+
+    swiper-container {
         width: 100%;
-        height: 800px;
+        padding-bottom: 50px;
+    }
 
+    .cardDepoimento {
+        height: 100%;
         display: flex;
         align-items: center;
-        justify-content: space-evenly;
+        justify-content: flex-start;
         flex-direction: column;
-
-        .container {
-            max-width: 1200px;
-            height: 60%;
-            background-image: url('../img/Senac-minha-historia.webp');
-            background-size: 100% 100%;
-            background-position: center;
-            border-radius: 12px;
-            transition: .5s;
-
-            display: flex;
-            justify-content: center;
-            flex-direction: column;
-            align-items: flex-start;
-            color: white;
-
-            h3 {
-                font-size: 43px;
-            }
-
-            a {
-                width: 17%;
-                height: 15%;
-                margin-top: 30px;
-                /* Metodo para centralizar  */
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                /* Retire aquele underline da ancora  */
-                text-decoration: none;
-
-
-                button {
-                    width: 100%;
-                    height: 100%;
-                    background-color: white;
-                    color: #1f4fbe;
-                    border: none;
-                    border-radius: 7px;
-                    transition: .5s;
-
-                }
-
-                /* EXTRAS: Animação com hover quando eu passar o mouse  */
-                button:hover {
-                    background-color: #1f4fbe;
-                    transform: translateY(-7px);
-                    color: white;
-
-                }
-
-            }
-
-
-
-        }
-
-        /* EXTRAS: Mudança do background  */
-
-        .container:hover {
-            background-size: 110% 110%;
-        }
-
-
-
+        gap: 14px;
+        border: 1px solid #e3e8f4;
+        border-radius: 14px;
+        padding: 40px 24px;
+        background-color: #ffffff;
+        box-shadow: var(--sombra-marca);
     }
 
-    #explore {
-        width: 100%;
-        height: 900px;
-
-
-        .container {
-            height: 100%;
-            display: flex;
-            justify-content: space-evenly;
-            align-items: center;
-
-            .cardExplore {
-                background-color: #14347e;
-                width: 350px;
-                height: 600px;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                flex-direction: column;
-                border-radius: 7px;
-                color: white;
-
-                /* Configuração para a imagem de fundo  */
-                background-position: center;
-                background-size: cover;
-
-
-                img {
-                    width: 70px;
-                    border-radius: 50%;
-                    transition: .5s;
-
-                }
-
-                img:hover {
-                    transform: scale(1.1);
-                }
-
-                h3,
-                p {
-                    margin: 20px 0;
-                    text-align: center;
-                }
-
-
-                a {
-                    width: 60%;
-                    height: 10%;
-
-                    button {
-                        width: 100%;
-                        height: 100%;
-                        background-color: white;
-                        color: #1f4fbe;
-                        border: none;
-                        border-radius: 7px;
-                        transition: .5s;
-
-                    }
-
-                    button:hover {
-                        background-color: #1f4fbe;
-                        color: white;
-                        transform: translateY(-7px);
-                    }
-
-
-                }
-
-
-            }
-
-            .forum {
-                background-image: url('../img/ExploreSenacForumInternacional.png');
-            }
-
-            .pesquisa {
-                background-image: url('../img/PanoramaEPTExplore.png');
-            }
-
-            .campanha {
-                background-image: url('../img/ExploreSenacQuerFazer.png');
-            }
-
-
-
-        }
-
-
-
+    .cardDepoimento img {
+        width: 90px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid var(--cor-primaria);
     }
 
-    #depoimento {
-        width: 100%;
-        height: 700px;
-
-        .container {
-            height: 100%;
-
-            swiper-container {
-                width: 100%;
-                height: 100%;
-
-                .card {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-evenly;
-                    flex-direction: column;
-                    border: 1px solid #1f4fbe;
-
-
-                    img {
-
-                        width: 100px;
-                        border-radius: 50%;
-
-                    }
-
-
-                    .estrelas {
-                        width: 60%;
-                        height: 15%;
-                        display: flex;
-                        justify-content: space-evenly;
-                        align-items: center;
-
-
-
-                    }
-
-                    p {
-                        padding: 0 15px;
-                    }
-
-                }
-
-
-
-
-
-
-
-            }
-
-
-
-
-        }
-
-
-
+    .estrelas {
+        display: flex;
+        gap: 4px;
     }
 
+    .estrelas i {
+        color: var(--cor-destaque);
+        font-size: 18px;
+    }
 
+    .cardDepoimento p {
+        text-align: center;
+        color: var(--cor-texto-muted);
+    }
 
-
-
-
+    swiper-container::part(bullet-active) {
+        background-color: var(--cor-primaria);
+    }
 }
+
+/* #endregion  */
+
+
+/* #region Rodapé do site  */
+
+footer {
+    background-color: var(--cor-primaria-escura);
+    color: #ffffff;
+
+    .rodapeMarca {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .rodapeMarca img {
+        width: 110px;
+    }
+
+    .rodapeMarca p {
+        color: #c3ccdf;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .rodapeRedes {
+        display: flex;
+        gap: 12px;
+    }
+
+    .rodapeRedes a {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        text-decoration: none;
+        transition: var(--transicao);
+    }
+
+    .rodapeRedes a:hover {
+        background-color: var(--cor-primaria);
+        border-color: var(--cor-primaria);
+        transform: translateY(-3px);
+    }
+
+    h4 {
+        font-size: 16px;
+        margin-bottom: 20px;
+        color: #ffffff;
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    ul li a {
+        color: #c3ccdf;
+        text-decoration: none;
+        font-size: 14px;
+        transition: var(--transicao);
+    }
+
+    ul li a:hover {
+        color: #ffffff;
+        padding-left: 4px;
+    }
+
+    .rodapeContato li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: #c3ccdf;
+        font-size: 14px;
+    }
+
+    .rodapeContato i {
+        color: var(--cor-destaque);
+        font-size: 18px;
+        margin-top: 1px;
+    }
+
+    .rodapeFaixa {
+        border-top: 1px solid rgba(255, 255, 255, .15);
+        padding: 22px 0;
+    }
+
+    .rodapeFaixa .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .rodapeFaixa p,
+    .rodapeFaixa a {
+        color: #9aa6c3;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .rodapeFaixa a:hover {
+        color: #ffffff;
+    }
+
+    .rodapeFaixa span {
+        display: flex;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 575px) {
+    footer .rodapeFaixa .container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* #endregion  */
+
+
+/* #region Página de Contato  */
+
+.contatoTopo {
+    width: 100%;
+    padding: 80px 0 130px;
+    background: linear-gradient(135deg, var(--cor-primaria-escura), var(--cor-primaria-hover));
+    color: #ffffff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+    }
+
+    &::before {
+        width: 380px;
+        height: 380px;
+        top: -160px;
+        left: -120px;
+    }
+
+    &::after {
+        width: 280px;
+        height: 280px;
+        bottom: -140px;
+        right: -80px;
+        background: rgba(247, 189, 35, .12);
+    }
+
+    > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    p.trilha {
+        font-size: 14px;
+        color: #cdd9ff;
+        margin-bottom: 14px;
+    }
+
+    p.trilha a {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    p.trilha a:hover {
+        text-decoration: underline;
+    }
+
+    h1 {
+        font-size: 44px;
+        margin-bottom: 14px;
+    }
+
+    p.subtitulo {
+        max-width: 640px;
+        margin: 0 auto;
+        color: #dce4ff;
+        font-size: 17px;
+        line-height: 1.6;
+    }
+}
+
+/* Onda de transição entre a faixa azul e o conteúdo branco */
+.contatoOnda {
+    display: block;
+    width: 100%;
+    height: 60px;
+    margin-top: -1px;
+}
+
+.contatoOnda path {
+    fill: #f7f8fb;
+}
+
+#contato {
+    width: 100%;
+    background-color: #f7f8fb;
+
+    .wrapperContato {
+        margin-top: -90px;
+    }
+
+    .infoContato {
+        background-color: var(--cor-primaria-escura);
+        background-image: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, .08), transparent 60%);
+        color: #ffffff;
+        border-radius: 16px;
+        box-shadow: var(--sombra-marca);
+        padding: 44px 34px;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        height: 100%;
+    }
+
+    .infoContato > p {
+        color: #cdd9ff;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .cardInfo {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .cardInfo .iconeInfo {
+        flex-shrink: 0;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, .1);
+        color: var(--cor-destaque);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .cardInfo h3 {
+        font-size: 16px;
+        color: #ffffff;
+        margin-bottom: 4px;
+    }
+
+    .cardInfo p,
+    .cardInfo a {
+        font-size: 14px;
+        color: #cdd9ff;
+        text-decoration: none;
+        line-height: 1.5;
+        transition: color var(--transicao);
+    }
+
+    .cardInfo a:hover {
+        color: var(--cor-destaque);
+    }
+
+    .fotoUnidade {
+        width: 100%;
+        height: 170px;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-top: auto;
+    }
+
+    .fotoUnidade img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transicao);
+    }
+
+    .fotoUnidade:hover img {
+        transform: scale(1.06);
+    }
+
+    .cardFormulario {
+        background-color: #ffffff;
+        border-radius: 16px;
+        box-shadow: var(--sombra-marca);
+        padding: 50px;
+        height: 100%;
+    }
+
+    .cardFormulario h2 {
+        font-size: 27px;
+        color: var(--cor-texto);
+        margin-bottom: 8px;
+    }
+
+    .cardFormulario > p {
+        color: var(--cor-texto-muted);
+        font-size: 15px;
+        margin-bottom: 32px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .campo {
+        position: relative;
+    }
+
+    .campo label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--cor-texto);
+        margin-bottom: 8px;
+    }
+
+    .campo input,
+    .campo textarea {
+        width: 100%;
+        border: 1.5px solid #dde3f0;
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-size: 15px;
+        font-family: var(--fonte-texto);
+        color: var(--cor-texto);
+        background-color: #f9fafc;
+        transition: border-color var(--transicao), background-color var(--transicao), box-shadow var(--transicao);
+    }
+
+    .campo input:hover,
+    .campo textarea:hover {
+        border-color: #c3ccdf;
+    }
+
+    .campo input:focus,
+    .campo textarea:focus {
+        outline: none;
+        border-color: var(--cor-primaria);
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(41, 103, 244, .12);
+    }
+
+    .campo textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .botaoEnviar {
+        align-self: flex-start;
+    }
+
+    .botaoEnviar i {
+        transition: transform var(--transicao);
+    }
+
+    .botaoEnviar:hover i {
+        transform: translateX(4px);
+    }
+}
+
+@media (max-width: 991px) {
+    #contato .wrapperContato {
+        margin-top: -60px;
+    }
+
+    .contatoTopo {
+        padding: 70px 0 100px;
+    }
+}
+
+@media (max-width: 575px) {
+    #contato .cardFormulario,
+    #contato .infoContato {
+        padding: 32px 24px;
+    }
+
+    .contatoTopo h1 {
+        font-size: 32px;
+    }
+}
+
+/* #endregion  */

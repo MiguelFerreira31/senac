@@ -1,15 +1,29 @@
-@media (max-width:1025) {
+/*
+    O grid responsivo (empilhar colunas, reordenar, ajustar largura) é
+    responsabilidade do Bootstrap (classes col-*, d-*, gap-*) direto no HTML.
+    Este arquivo cuida só de ajustes pontuais que o grid não resolve sozinho.
+*/
 
-    main {
-
-        #sobre {
-
-
-
-            
-
-        }
-
+/* Ajuste fino: título e recorte do herói ficam apertados em telas bem pequenas */
+@media (max-width: 575px) {
+    main #home {
+        min-height: 420px;
+        background-position: 70% center;
     }
 
+    main #blog .cardBlog {
+        padding: 30px;
+        min-height: 320px;
+    }
+
+    main #blog .cardBlog h3 {
+        font-size: 28px;
+    }
+}
+
+/* Ajuste fino: recorte de foto da unidade fica menor no tablet retrato */
+@media (max-width: 767px) {
+    main #sobre figure img {
+        height: 300px;
+    }
 }

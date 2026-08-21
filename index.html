@@ -4,9 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Senac São Miguel Paulista: cursos, notícias e histórias do Senac. Conheça a unidade, explore conteúdos e fale com a gente.">
 
-    <!-- Meu style  -->
+    <!-- Liga a classe de animação antes da 1ª pintura da página: se o GSAP -->
+    <!-- não carregar, assets/js/animations.js remove essa classe e tudo aparece normalmente. -->
+    <script>document.documentElement.classList.add('js-anim');</script>
+
+    <!-- Fontes Google (identidade visual)  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CDN do Bootstrap (responsivo/grid) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Meu style (identidade visual por cima do Bootstrap)  -->
     <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/media.css">
 
     <!-- Icone do site  -->
     <link rel="shortcut icon" href="./assets/img/favicon.ico" type="image/x-icon">
@@ -25,327 +39,282 @@
     <!-- CDN DO SWIPER  -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
 
+    <!-- Sem JS: nada fica escondido esperando animação -->
+    <noscript>
+        <style>.reveal-up,.reveal-left,.reveal-right,.reveal-scale,.reveal-item{opacity:1!important;}</style>
+    </noscript>
+
     <!-- Nome da guia -->
     <title>Senac TI36</title>
 </head>
 
 <body>
 
-    <!-- header.container>img+nav>a*4^a>button{Meu Senac} -->
-    <header class="container">
-        <img src="./assets/img/logo_senac_default.png" alt="">
-        <nav>
-            <!-- quando precisa linkar a um ID utilizamos a #  -->
-            <a href="#home">home</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#blog">blog</a>
-            <a href="contato.html">contato</a>
-        </nav>
-        <a href=""><button>Meu Senac
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                    <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                    <path d="M8 14h8v3H8z"></path>
-                    <path
-                        d="M16 6.09V4.5A2.5 2.5 0 0 0 13.5 2h-3A2.5 2.5 0 0 0 8 4.5v1.59C5.17 6.57 3 9.03 3 12v8c0 1.1.9 2 2 2h1v-8c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v8h1c1.1 0 2-.9 2-2v-8c0-2.97-2.17-5.43-5-5.91M14 6h-4V4.5c0-.28.22-.5.5-.5h3c.28 0 .5.22.5.5z">
-                    </path>
-                    <path d="M8 19h8v3H8z"></path>
-                </svg>
+    <!-- Cabeçalho: navbar do Bootstrap cuida do responsivo (menu hambúrguer) -->
+    <header class="siteHeader sticky-top">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <img src="./assets/img/logo_senac_default.png" alt="Senac" class="navbar-brand py-0">
 
-            </button></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navPrincipal" aria-controls="navPrincipal" aria-expanded="false"
+                    aria-label="Abrir menu de navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navPrincipal">
+                    <ul class="navbar-nav mx-lg-auto my-3 my-lg-0 gap-lg-2">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+                    </ul>
+                    <a href="" class="botao botao--primario">
+                        Meu Senac
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                            <path d="M8 14h8v3H8z"></path>
+                            <path
+                                d="M16 6.09V4.5A2.5 2.5 0 0 0 13.5 2h-3A2.5 2.5 0 0 0 8 4.5v1.59C5.17 6.57 3 9.03 3 12v8c0 1.1.9 2 2 2h1v-8c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v8h1c1.1 0 2-.9 2-2v-8c0-2.97-2.17-5.43-5-5.91M14 6h-4V4.5c0-.28.22-.5.5-.5h3c.28 0 .5.22.5.5z">
+                            </path>
+                            <path d="M8 19h8v3H8z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </nav>
     </header>
 
 
     <main>
 
-
-        <!-- section#home>.container>input:search -->
+        <!-- Hero de busca -->
         <section id="home">
             <div class="container">
-                <input type="search" placeholder=" O que você Procura?">
-            </div>
-        </section>
-
-
-        <!-- section#sobre>h2.titulo{Sobre Nós} -->
-        <section id="sobre">
-            <h2 class="titulo">Sobre Nós</h2>
-            <!-- .container>.textoSobre>h3{Senac São Miguel Paulista}+p+a>button{Ver Mais} -->
-
-            <div class="container">
-
-                <div class="textoSobre">
-                    <h3>Senac São Miguel Paulista</h3>
-                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eligendi tempore provident adipisci,
-                        fugiat officia quaerat eaque ullam distinctio saepe? At inventore culpa ab perferendis obcaecati
-                        repudiandae ea debitis et consequuntur. Nam beatae ipsum laudantium facere autem et! Veniam
-                        ullam a sequi, quo quam numquam asperiores, deleniti libero dolorem voluptate repellendus.</p>
-                    <a href=""><button>Ver Mais</button></a>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="heroBusca">
+                            <input type="search" placeholder="O que você procura?" aria-label="Buscar no site">
+                            <i class='bx bx-search'></i>
+                        </div>
+                    </div>
                 </div>
-
-                <figure>
-                    <img src="./assets/img/senacSaoMiguel.webp" alt="">
-                    <figcaption>Fachada são miguel</figcaption>
-                </figure>
-
             </div>
         </section>
 
 
-        <!-- section#blog>h2.titulo+.container>h3+p+a>button -->
-
-        <section id="blog">
-            <h2 class="titulo">Histórias do Senac</h2>
+        <!-- Sobre -->
+        <section id="sobre" class="py-secao">
             <div class="container">
-                <h3> Senac na Minha História</h3>
-                <p>Conheça as histórias na nova seção do Blog.</p>
-                <a href=""><button>Conhecer histórias </button></a>
-            </div>
-        </section>
+                <h2 class="titulo mb-5">Sobre Nós</h2>
 
-        <!-- section#explore>h2.titulo+.container>article.cardExplore*3>img+h3+p+a>button -->
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6 textoSobre reveal-left">
+                        <h3>Senac São Miguel Paulista</h3>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Eligendi tempore provident adipisci,
+                            fugiat officia quaerat eaque ullam distinctio saepe? At inventore culpa ab perferendis obcaecati
+                            repudiandae ea debitis et consequuntur. Nam beatae ipsum laudantium facere autem et! Veniam
+                            ullam a sequi, quo quam numquam asperiores, deleniti libero dolorem voluptate repellendus.</p>
+                        <a href="" class="botao botao--primario">Ver Mais</a>
+                    </div>
 
-        <section id="explore">
-            <h2 class="titulo">Explore Senac</h2>
-
-            <div class="container">
-
-                <article class="cardExplore forum">
-                    <img src="./assets/img/logo_senac_explore.png" alt="">
-                    <h3>Diálogos sobre o futuro da educação </h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto aliquid quisquam recusandae.
-                    </p>
-                    <a href=""><button>Fazer Inscrição</button></a>
-                </article>
-
-                <article class="cardExplore pesquisa">
-                    <img src="./assets/img/logo_senac_explore.png" alt="">
-                    <h3>Panorama EPT</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores quia assumenda doloribus!</p>
-                    <a href=""><button>Conferir pesquisa</button></a>
-                </article>
-
-                <article class="cardExplore campanha">
-                    <img src="./assets/img/logo_senac_explore.png" alt="">
-                    <h3>Quer fazer? <br> Senac</h3>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nulla sed voluptatem nemo!</p>
-                    <a href=""><button> Conhecer campanha</button></a>
-                </article>
+                    <div class="col-lg-6 reveal-right">
+                        <figure>
+                            <img src="./assets/img/senacSaoMiguel.webp" alt="Fachada da unidade Senac São Miguel Paulista">
+                            <figcaption>Fachada são miguel</figcaption>
+                        </figure>
+                    </div>
+                </div>
             </div>
         </section>
 
 
-        <!-- section#depoirmento>h2.titulo+.container -->
-
-        <section id="depoimento">
-            <h2 class="titulo"> Depoimentos </h2>
+        <!-- Blog -->
+        <section id="blog" class="py-secao">
             <div class="container">
+                <h2 class="titulo mb-5">Histórias do Senac</h2>
 
-                <swiper-container class="mySwiper" pagination="true" pagination-clickable="true" space-between="30"
-                    slides-per-view="3">
-                    <swiper-slide class="card">
+                <div class="cardBlog reveal-scale">
+                    <h3>Senac na Minha História</h3>
+                    <p>Conheça as histórias na nova seção do Blog.</p>
+                    <a href="" class="botao botao--claro">Conhecer histórias</a>
+                </div>
+            </div>
+        </section>
 
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfsky6IBkXrrhH3qkgG8vwfKnfI2jrZDgbZlLWnP2CLw&s=10"
-                            alt="">
-                        <h3> Breaking tech </h3>
+        <!-- Explore Senac -->
+        <section id="explore" class="py-secao">
+            <div class="container">
+                <h2 class="titulo mb-5">Explore Senac</h2>
 
-                        <div class="estrelas">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
+                <div class="row g-4" data-stagger>
+
+                    <div class="col-lg-4 col-md-6 reveal-item">
+                        <article class="cardExplore forum">
+                            <img src="./assets/img/logo_senac_explore.png" alt="Ícone Senac Explore">
+                            <h3>Diálogos sobre o futuro da educação</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto aliquid quisquam recusandae.</p>
+                            <a href="" class="botao botao--claro">Fazer Inscrição</a>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal-item">
+                        <article class="cardExplore pesquisa">
+                            <img src="./assets/img/logo_senac_explore.png" alt="Ícone Senac Explore">
+                            <h3>Panorama EPT</h3>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores quia assumenda doloribus!</p>
+                            <a href="" class="botao botao--claro">Conferir pesquisa</a>
+                        </article>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 reveal-item mx-md-auto">
+                        <article class="cardExplore campanha">
+                            <img src="./assets/img/logo_senac_explore.png" alt="Ícone Senac Explore">
+                            <h3>Quer fazer? <br> Senac</h3>
+                            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nulla sed voluptatem nemo!</p>
+                            <a href="" class="botao botao--claro">Conhecer campanha</a>
+                        </article>
+                    </div>
+
+                </div>
+            </div>
+        </section>
 
 
+        <!-- Depoimentos -->
+        <section id="depoimento" class="py-secao">
+            <div class="container">
+                <h2 class="titulo mb-5">Depoimentos</h2>
 
+                <swiper-container class="mySwiper" init="false" pagination="true" pagination-clickable="true">
+
+                    <swiper-slide>
+                        <div class="cardDepoimento">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfsky6IBkXrrhH3qkgG8vwfKnfI2jrZDgbZlLWnP2CLw&s=10"
+                                alt="Foto de perfil do depoente">
+                            <h3>Breaking tech</h3>
+                            <div class="estrelas">
+                                <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                            </div>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta sapiente sint tempora!</p>
                         </div>
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta sapiente sint tempora!</p>
-
-
-                    </swiper-slide>
-                    
-                    <swiper-slide class="card">
-
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfsky6IBkXrrhH3qkgG8vwfKnfI2jrZDgbZlLWnP2CLw&s=10"
-                            alt="">
-                        <h3> Breaking tech </h3>
-
-                        <div class="estrelas">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-
-
-
-                        </div>
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta sapiente sint tempora!</p>
-
-
                     </swiper-slide>
 
-                    <swiper-slide class="card">
-
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfsky6IBkXrrhH3qkgG8vwfKnfI2jrZDgbZlLWnP2CLw&s=10"
-                            alt="">
-                        <h3> Breaking tech </h3>
-
-                        <div class="estrelas">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-
-
-
+                    <swiper-slide>
+                        <div class="cardDepoimento">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfsky6IBkXrrhH3qkgG8vwfKnfI2jrZDgbZlLWnP2CLw&s=10"
+                                alt="Foto de perfil do depoente">
+                            <h3>Breaking tech</h3>
+                            <div class="estrelas">
+                                <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                            </div>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta sapiente sint tempora!</p>
                         </div>
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta sapiente sint tempora!</p>
-
-
                     </swiper-slide>
 
-                    <swiper-slide class="card">
-
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfsky6IBkXrrhH3qkgG8vwfKnfI2jrZDgbZlLWnP2CLw&s=10"
-                            alt="">
-                        <h3> Breaking tech </h3>
-
-                        <div class="estrelas">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#cbd200"
-                                viewBox="0 0 24 24">
-                                <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
-                                <path
-                                    d="m6.87 14.33-1.83 6.4c-.12.4.03.84.37 1.08.34.25.8.26 1.14.02L12 18.2l5.45 3.63a.99.99 0 0 0 1.14-.02c.34-.25.49-.68.37-1.08l-1.83-6.4 4.54-4.08c.3-.27.41-.69.28-1.06-.13-.38-.47-.64-.87-.68l-5.7-.45-2.47-5.46a.998.998 0 0 0-1.82 0L8.62 8.06l-5.7.45c-.4.03-.74.3-.87.68s-.02.8.28 1.06z">
-                                </path>
-                            </svg>
-
-
-
+                    <swiper-slide>
+                        <div class="cardDepoimento">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfsky6IBkXrrhH3qkgG8vwfKnfI2jrZDgbZlLWnP2CLw&s=10"
+                                alt="Foto de perfil do depoente">
+                            <h3>Breaking tech</h3>
+                            <div class="estrelas">
+                                <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                            </div>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta sapiente sint tempora!</p>
                         </div>
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta sapiente sint tempora!</p>
-
-
                     </swiper-slide>
+
+                    <swiper-slide>
+                        <div class="cardDepoimento">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfsky6IBkXrrhH3qkgG8vwfKnfI2jrZDgbZlLWnP2CLw&s=10"
+                                alt="Foto de perfil do depoente">
+                            <h3>Breaking tech</h3>
+                            <div class="estrelas">
+                                <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                            </div>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta sapiente sint tempora!</p>
+                        </div>
+                    </swiper-slide>
+
                 </swiper-container>
-
-
-
-
             </div>
         </section>
-
-
-
-
 
     </main>
 
     <footer>
+        <div class="container py-5">
+            <div class="row g-4" data-stagger>
 
-        <h3> &copy; testeee</h3>
+                <div class="col-lg-4 col-md-6 rodapeMarca reveal-item">
+                    <img src="./assets/img/logo_senac_white.png" alt="Senac">
+                    <p>Senac São Miguel Paulista transforma vidas através da educação profissional, unindo teoria e
+                        prática para preparar você para o mercado de trabalho.</p>
+                    <div class="rodapeRedes">
+                        <a href="" aria-label="Instagram do Senac"><i class='bx bxl-instagram'></i></a>
+                        <a href="" aria-label="Facebook do Senac"><i class='bx bxl-facebook'></i></a>
+                        <a href="" aria-label="YouTube do Senac"><i class='bx bxl-youtube'></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 reveal-item">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 reveal-item">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#explore">Fórum internacional</a></li>
+                        <li><a href="#explore">Panorama EPT</a></li>
+                        <li><a href="#explore">Quer fazer? Senac</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 reveal-item">
+                    <h4>Contato</h4>
+                    <ul class="rodapeContato">
+                        <li><i class='bx bx-map'></i> Rua Itaguaçu, 890 - São Miguel Paulista, São Paulo - SP</li>
+                        <li><i class='bx bx-phone'></i> (11) 2031-4200</li>
+                        <li><i class='bx bx-envelope'></i> saomiguelpaulista@sp.senac.br</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="rodapeFaixa">
+            <div class="container">
+                <p>&copy; 2026 Senac São Miguel Paulista. Todos os direitos reservados.</p>
+                <span>
+                    <a href="">Política de privacidade</a>
+                    <a href="">Termos de uso</a>
+                </span>
+            </div>
+        </div>
     </footer>
-
 
 
     <!-- CDN do Javacript do Swiper  -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
-
     <!-- CDN do Slide  -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-element-bundle.min.js"></script>
 
+    <!-- CDN do Bootstrap (navbar, collapse, etc) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- CDN do GSAP + ScrollTrigger (animações premium) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Minhas animações e configuração responsiva do Swiper -->
+    <script src="./assets/js/animations.js"></script>
 
 </body>
 
